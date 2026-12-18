@@ -40,6 +40,20 @@ python -m http.server 8000
 
 > 动效与礼花使用可选 CDN 依赖（GSAP、canvas-confetti），离线环境下核心解析与报告功能仍可完整使用。
 
+## 隐私与安全说明
+
+CC Switch 导出的完整 `.sql` 文件中通常包含 `providers`（含 API Key / 中转站配置）、`mcp_servers` 等敏感信息，本项目在设计和实现上采取了多层本地隔离措施：
+
+- **浏览器级禁止外传（CSP）**：[index.html](index.html) 内置严格 `Content-Security-Policy`（`connect-src 'none'`、`form-action 'none'`、`img-src 'self' blob: data:`），由浏览器内核直接拦截任何 `fetch` / `XHR` / `WebSocket` / `sendBeacon` / 表单提交与外链图片请求。
+- **零后端 & 零持久化**：不包含任何服务端代码，不使用 `localStorage` / `IndexedDB` / Cookie；关掉页面后内存中的数据即释放。
+- **解析时即刻丢弃敏感表与敏感列**：[engine.js](engine.js) 会直接跳过 `mcp_servers`、`proxy_live_backup`、`prompts` 等无关表，且对 `providers` 表仅读取 `id` / `app_type` / `name` 用于计数，不留存 `settings_config` 等密钥字段。
+- **第三方脚本 SRI 校验**：可选动效库（GSAP / canvas-confetti）均带有 `integrity` SHA-384 校验。
+- **更稳妥的自验方式**：
+  1. **断网使用**：打开网页后直接断开网络（飞行模式），再拖入 `.sql` 文件依然可以完整生成年报与海报。
+  2. **抓包自查**：打开浏览器开发者工具（F12 → Network），拖入 `.sql` 文件后可验证网络请求为 0。
+  3. **本地离线运行**：将本仓库下载到本地，直接双击打开 `index.html`（或本地起静态服务）使用。
+  4. **提前脱敏**：若仍担心导出文件本身含密钥，也可以先删除 `.sql` 中 `providers`、`mcp_servers`、`proxy_live_backup` 相关语句后再拖入，不影响年报主体统计。
+
 ## 数据口径说明
 
 - 解析的表：`usage_daily_rollups`（按日汇总）、`proxy_request_logs`（逐条请求明细）、`session_log_sync`（会话日志与项目路径）、`model_pricing`（模型价目表）、`providers`（供应商配置数量）。

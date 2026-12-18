@@ -8,6 +8,11 @@
   'use strict';
 
   const WANT = ['usage_daily_rollups', 'proxy_request_logs', 'session_log_sync', 'model_pricing', 'providers'];
+  // 丢弃敏感列(如 providers.settings_config 里的 API Key、日志里的 error_message), 不留存在内存中
+  const KEEP_COLS = {
+    providers: ['id', 'app_type', 'name'],
+    proxy_request_logs: ['request_id', 'created_at', 'app_type', 'model', 'input_tokens', 'output_tokens', 'cache_read_tokens', 'cache_creation_tokens', 'total_cost_usd', 'latency_ms', 'first_token_ms', 'status_code', 'session_id', 'input_token_semantics'],
+  };
 
   const APP_NAMES = {
     claude: 'Claude Code', codex: 'Codex', gemini: 'Gemini CLI', opencode: 'OpenCode', agy: 'Antigravity',
@@ -132,10 +137,13 @@
     const cols = m[2] ? m[2].split(',').map(unq) : db.schema[name];
     if (!cols) return;
     let t = db.tables[name];
-    if (!t) t = db.tables[name] = { cols, idx: Object.fromEntries(cols.map((c, i) => [c, i])), rows: [] };
-    else if (t.cols.join() !== cols.join()) { // 列顺序变了, 重新对齐
+    if (!t) {
+      const kcols = KEEP_COLS[name] || cols;
+      t = db.tables[name] = { cols: kcols, idx: Object.fromEntries(kcols.map((c, i) => [c, i])), rows: [] };
+    }
+    if (t.cols.length !== cols.length || t.cols.some((c, i) => cols[i] !== c)) { // 过滤敏感列或对齐列顺序
       const map = cols.map(c => t.idx[c]);
-      return parseTuples(s, m[0].length, row => { const r = []; map.forEach((k, i) => { if (k != null) r[k] = row[i]; }); t.rows.push(r); });
+      return parseTuples(s, m[0].length, row => { const r = new Array(t.cols.length); for (let i = 0; i < map.length; i++) if (map[i] != null) r[map[i]] = row[i]; t.rows.push(r); });
     }
     parseTuples(s, m[0].length, row => t.rows.push(row));
   }
@@ -186,7 +194,7 @@
         feed(src.slice(k, k + step)); read = Math.min(total, k + step);
         if (onProgress) { onProgress({ read, total, rows: rowsNow() }); await tick(); }
       }
-    } else {
+    } else if (src && typeof src.stream === 'function') {
       const reader = src.stream().getReader();
       const dec = new TextDecoder('utf-8');
       for (;;) {
@@ -197,6 +205,21 @@
         if (onProgress) { onProgress({ read, total, rows: rowsNow() }); await tick(); }
       }
       feed(dec.decode());
+    } else if (src && typeof src.slice === 'function') {
+      const dec = new TextDecoder('utf-8');
+      const step = 1 << 20;
+      const readBlob = b => (typeof b.arrayBuffer === 'function'
+        ? b.arrayBuffer()
+        : new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(r.error); r.readAsArrayBuffer(b); }));
+      for (let k = 0; k < total; k += step) {
+        const ab = await readBlob(src.slice(k, k + step));
+        read += ab.byteLength;
+        feed(dec.decode(new Uint8Array(ab), { stream: true }));
+        if (onProgress) { onProgress({ read, total, rows: rowsNow() }); await tick(); }
+      }
+      feed(dec.decode());
+    } else {
+      throw new Error('不支持的文件对象');
     }
     const rest = buf.slice(start).trim();
     if (rest) handleStatement(rest, db, want);

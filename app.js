@@ -177,7 +177,7 @@ function progress(p) {
 /* 多份导出: 逐个解析, 存在 S.files 里, 然后合并统计。再拖进来的文件会追加 */
 async function addFiles(list) {
   if (S.demo) { S.files = []; S.demo = false; }
-  const items = list.map(f => (typeof f === 'string' ? { name: 'test.sql', size: f.length, src: f } : f.text != null ? { name: f.name, size: f.text.length, src: f.text } : { name: f.name, size: f.size, src: f }));
+  const items = list.map(f => (typeof f === 'string' ? { name: 'test.sql', size: f.length, src: f } : typeof f.text === 'string' ? { name: f.name, size: f.text.length, src: f.text } : { name: f.name, size: f.size, src: f }));
   const total = sum(items.map(f => f.size)) || 1, skipped = [];
   let done = 0;
   setDrop('busy');

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' file: 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' file: https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'self'">
 <title>Token 年报生成器</title>
 <meta name="description" content="把 CC Switch 导出的 .sql 文件拖进来，纯本地解析，一键生成你的 AI 编程年度报告、全屏动画回顾与分享海报。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -514,8 +515,8 @@ h1,h2,h3,p{margin:0}
 <div id="toast" class="toast" role="status"></div>
 <div id="dropmask" class="dropmask" hidden>松手，开始生成年报</div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.js" integrity="sha384-/Ko/tqVwPYurnBe+Mj8WWw+39WmyOZn/kU+neqXn4hRxGI575k07mB/hIekAT51+" crossorigin="anonymous"></script>
 <script src="engine.js"></script>
 <script src="app.js"></script>
 </body>
