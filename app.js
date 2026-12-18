@@ -1334,7 +1334,7 @@ function renderReport() {
 
    <section class="card" id="c-notes"><div class="ch2"><div><h2>数据口径</h2></div></div>
     <ul class="notes">
-     <li>文件只在这个浏览器里解析，没有上传到任何地方。</li>
+     <li>文件只在这个浏览器里解析，没有上传到任何地方，并启用了浏览器级 CSP 禁止外传。</li>
      ${S.files.length > 1 || (S.groups || []).length > 1 ? `<li>合并了多个导出文件：共享同一批请求 ID 或日汇总的文件视为同一台电脑，每天取最完整的一份；不同电脑的用量直接相加，逐条请求按 ID 去重。</li>` : ''}
      <li>${s.hasDetail && s.detailFrom ? `${md(s.detailFrom)}起用的是逐条请求明细，更早的用 CC Switch 的按日汇总；两段不重叠。` : '用量来自 CC Switch 的按日汇总表。'}</li>
      <li>token 总量 = 新输入 + 输出 + 缓存读 + 缓存写。OpenAI 口径的输入本身包含缓存命中，已经扣掉，不会重复计算。</li>
@@ -1342,6 +1342,7 @@ function renderReport() {
      <li>日期和时刻按你这台电脑的时区计算。作息${s.punchSource === 'sessions' ? '用的是 Codex 会话文件名里的开始时间' : '用的是逐条请求的时间'}。</li>
      <li>换算里的商品价格是参考价，可能已经变动，仅供娱乐。</li>
     </ul></section>
+   <footer class="rfoot"><a class="ghlink" href="https://github.com/tianyin231/TokenYear" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.77.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5z"/></svg>开源仓库：tianyin231/TokenYear</a></footer>
   </div>`;
 
   // 交互

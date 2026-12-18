@@ -59,8 +59,14 @@ h1,h2,h3,p{margin:0}
 .topbar{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px max(5vw,16px)}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
 .logo-mark{width:30px;height:30px;border-radius:8px;background:conic-gradient(from 210deg,#007aff,#5ac8fa,#34c759,#ffcc00,#ff9500,#ff2d55,#007aff);box-shadow:inset 0 0 0 6px rgba(255,255,255,.55)}
+.top-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .safe{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#1f8f3e;background:rgba(52,199,89,.14);padding:6px 12px;border-radius:999px}
 .safe svg{width:14px;height:14px}
+.ghlink{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink);background:rgba(255,255,255,.78);padding:6px 12px;border-radius:999px;text-decoration:none;box-shadow:0 1px 2px rgba(0,0,0,.04),inset 0 0 0 .5px var(--sep);transition:background .15s,transform .15s}
+.ghlink:hover{background:#fff}
+.ghlink:active{transform:scale(.96)}
+.ghlink svg{width:15px;height:15px}
+.rfoot{display:flex;justify-content:center;padding:24px 0 8px}
 .hero{position:relative;z-index:1;flex:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:32px clamp(24px,5vw,80px);padding:8px max(5vw,16px) 48px;max-width:1280px;width:100%;margin:0 auto}
 .hero h1{font-size:clamp(40px,5.6vw,72px);line-height:1.02;font-weight:900;letter-spacing:-.03em}
 .hero h1 em{font-style:normal;background:linear-gradient(90deg,#007aff,#ff2d55 55%,#ff9500);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -436,7 +442,10 @@ h1,h2,h3,p{margin:0}
  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
  <header class="topbar">
   <div class="logo"><span class="logo-mark"></span>Token 年报</div>
-  <span class="safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>本地解析，不上传</span>
+  <div class="top-r">
+   <span class="safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>本地解析，不上传</span>
+   <a class="ghlink" href="https://github.com/tianyin231/TokenYear" target="_blank" rel="noopener noreferrer" aria-label="查看 GitHub 仓库 tianyin231/TokenYear"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.77.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5z"/></svg>GitHub</a>
+  </div>
  </header>
  <main class="hero">
   <div>
@@ -517,7 +526,7 @@ h1,h2,h3,p{margin:0}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.js" integrity="sha384-/Ko/tqVwPYurnBe+Mj8WWw+39WmyOZn/kU+neqXn4hRxGI575k07mB/hIekAT51+" crossorigin="anonymous"></script>
-<script src="engine.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
