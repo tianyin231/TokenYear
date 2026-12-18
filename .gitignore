@@ -1,0 +1,13 @@
+# Personal CC Switch exports & generated personal reports
+*.sql
+token-year-*.html
+
+# Legacy local Python build scripts
+build.py
+template.html
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
